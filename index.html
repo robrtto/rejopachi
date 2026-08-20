@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Roberto Rejopachí ~ portfolio</title>
+  <meta name="description" content="Portfolio of Roberto Rejopachí, artist and engineer in Santa Barbara. An installation, a painting, and a 4 × 12 ft mural commissioned by UC Santa Barbara — sequenced as a descent from sleep into waking.">
+  <meta name="author" content="Roberto Rejopachí">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Link previews. og:image needs an ABSOLUTE url to resolve on other
+       sites, so these stay inert until the site has a domain ~ swap the
+       relative path for the full https:// one when it is hosted. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roberto Rejopachí ~ portfolio">
+  <meta property="og:description" content="Three works sequenced as a descent from sleep into waking.">
+  <meta property="og:image" content="media/wves_poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- bump ?v= whenever you edit style.css, or the browser will serve you a stale copy -->
+  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="preload" href="gothic-war.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- if JS is off, don't trap the visitor behind an overlay that can't fade -->
+  <noscript><style>#intro, #intro-spacer { display: none; }</style></noscript>
+</head>
+<body>
+
+<a class="skip-link" href="#hypnagogia">Skip to the work</a>
+
+<!-- ============================================================
+     INTRO ~ BLACK TOPO. WVES draws on, the name arrives,
+     both fade on scroll. Decorative: the real <h1> is in <header>.
+     ============================================================ -->
+<div id="intro" aria-hidden="true">
+  <video id="intro-video"
+         src="media/wves_01.mp4"
+         poster="media/wves_poster.jpg"
+         autoplay muted playsinline preload="auto"></video>
+  <div id="intro-name">Roberto Rejopachí</div>
+  <div id="intro-hint">scroll</div>
+</div>
+<div id="intro-spacer"></div>
+
+<!-- ============================================================
+     ATMOSPHERE ~ both layers are decorative and inert.
+     #topo  the drawing never leaves. It is a mask, so it takes the
+            page's own colour at every stage, and it zooms slowly
+            the whole way down ~ same structure, deeper in.
+     #veil  darkness at the edges early on, gone by daylight.
+     ============================================================ -->
+<div id="topo" aria-hidden="true">
+  <div class="topo-sheet topo-a"></div>
+  <div class="topo-sheet topo-b"></div>
+</div>
+<div id="veil" aria-hidden="true"></div>
+
+<!-- Vertical timeline ~ this IS the navigation. There is no top bar: a
+     record has a spine and a back cover, not a menu. The rail, run and
+     head are decorative and inert; the ticks are real links. JS positions
+     them from the actual section offsets, so hand-drawn artwork can
+     replace the rail later without touching any of the logic.
+     Below 640px this collapses to a progress indicator and the back
+     cover index takes over as the jump list ~ see style.css. -->
+<nav id="timeline" aria-label="Tracks">
+  <div class="tl-rail" aria-hidden="true"></div>
+  <div class="tl-run" aria-hidden="true"></div>
+  <div class="tl-head" aria-hidden="true"></div>
+  <a class="tl-tick" href="#hypnagogia" data-for="hypnagogia"><span class="tl-label">Hypnagogia</span><span class="tl-num">01</span></a>
+  <a class="tl-tick" href="#fusion"     data-for="fusion"><span class="tl-label">Frantic Fusion</span><span class="tl-num">02</span></a>
+  <a class="tl-tick" href="#abigarrado" data-for="abigarrado"><span class="tl-label">ABIGARRADO</span><span class="tl-num">03</span></a>
+</nav>
+
+<header class="column">
+  <h1>Roberto Rejopachí</h1>
+  <p>artist and engineer ~ Santa Barbara</p>
+</header>
+
+<main>
+
+  <!-- ============================================================
+       THE RECORD ~ sleep to waking, in order.
+         01 hypnagogia  ~ paralysis   ~ near-black
+         02 fusion      ~ the dream   ~ electric violet
+         03 abigarrado  ~ waking      ~ daylight
+
+       data-stage ties each section to a colour stop in style.css.
+       The page interpolates between stops as you scroll ~ see the
+       COLOUR SPINE block at the bottom of this file.
+       ============================================================ -->
+
+  <section class="project column" id="hypnagogia" data-stage="hypnagogia" aria-labelledby="hypnagogia-title">
+    <p class="track">01</p>
+    <h2 id="hypnagogia-title">Hypnagogia</h2>
+    <p class="meta">Installation &middot; 2026 &middot; group project</p>
+    <figure>
+      <img src="media/hypnagogia_01.jpg"
+           srcset="media/hypnagogia_01_800.jpg 600w, media/hypnagogia_01_1400.jpg 1050w, media/hypnagogia_01.jpg 1500w"
+           sizes="(max-width: 45rem) calc(100vw - 3rem), 624px"
+           width="1500" height="2000" loading="lazy" decoding="async"
+           alt="Built tent structure in a dark room with a projected grid mapped across it.">
+      <img src="media/hypnagogia_02.jpg"
+           srcset="media/hypnagogia_02_800.jpg 600w, media/hypnagogia_02_1400.jpg 1050w, media/hypnagogia_02.jpg 1500w"
+           sizes="(max-width: 45rem) calc(100vw - 3rem), 624px"
+           width="1500" height="2000" loading="lazy" decoding="async"
+           alt="The same tent structure under orange hypnagogic ripples of projected light.">
+      <figcaption>7 ft structure. Wood, metal, rope, fabric.</figcaption>
+    </figure>
+    <p>
+      Experiencing the vividness of sleep, Hypnagogic Paralysis is the most frequent;
+      taking inspiration from indigenous futurism crossed with gothic neuro-architecture.
+      I now try to explore what I once feared and attempt
+      to create the same feeling in a structured physical space.
+      The whole place is intended to be delirious yet dreamy.
+    </p>
+  </section>
+
+  <section class="project column" id="fusion" data-stage="fusion" aria-labelledby="fusion-title">
+    <p class="track">02</p>
+    <h2 id="fusion-title">Frantic Fusion</h2>
+    <p class="meta">Painting &middot; 2026 &middot; independent</p>
+    <figure>
+      <img src="media/fusion_01.jpg"
+           srcset="media/fusion_01_800.jpg 644w, media/fusion_01_1400.jpg 1127w, media/fusion_01.jpg 1610w"
+           sizes="(max-width: 45rem) calc(100vw - 3rem), 624px"
+           width="1610" height="2000" loading="lazy" decoding="async"
+           alt="Bird's-eye-view painting of a band playing, circling a deep purple vortex.">
+      <figcaption>Acrylic on canvas, 35 &times; 18 in.</figcaption>
+    </figure>
+    <p>
+      A sudden feeling in the soul where everything drops, and you let the music take you on.
+      Each musician's full presence as they concentrate on drums, bass, guitar, and piano.
+      The mix of everyone's color radiating the feeling of the purple space.
+    </p>
+  </section>
+
+  <!-- THE WAKE ~ the side flip. Deliberately empty: the ink has to
+       swap from light to dark somewhere, and it has to happen where
+       there is no text on screen to see it happen. -->
+  <div id="wake" aria-hidden="true"></div>
+
+  <section class="project column" id="abigarrado" data-stage="abigarrado" aria-labelledby="abigarrado-title">
+    <p class="track">03</p>
+    <h2 id="abigarrado-title" lang="es">ABIGARRADO</h2>
+    <p class="meta">Mural &middot; 2026 &middot; commissioned &middot; UC Santa Barbara</p>
+    <!-- The one work that needs physical scale gets to leave the column.
+         12 feet of wall does not belong in a 42rem measure. -->
+    <figure class="bleed">
+      <img src="media/abigarrado_01.jpg"
+           srcset="media/abigarrado_01_800.jpg 800w, media/abigarrado_01_1400.jpg 1400w, media/abigarrado_01.jpg 2000w"
+           sizes="100vw"
+           width="2000" height="666" loading="lazy" decoding="async"
+           alt="Surreal mural of California cliffs in saturated magenta, yellow and violet, with a tower on the ridge.">
+      <figcaption class="column">Acrylic on panel, 4 &times; 12 ft. San Miguel Stage, UC Santa Barbara.</figcaption>
+    </figure>
+    <p>
+      Bypassing the ambiguity of contemporary life and the spaces we inhabit, I want the viewer
+      to see <i lang="es">ABIGARRADO</i> at a distance, only to discover something else as they move closer. Forms
+      begin to breathe, light, pattern, and movement reveal themselves, hinting at unseen life within
+      the landscape. A vivid waltz that drifts across the sky.
+    </p>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     BACK COVER ~ the record stops, the facts start. Plain type,
+     flat colour, everything a reader needs after the atmosphere.
+     ============================================================ -->
+<footer class="column" data-stage="abigarrado">
+  <h2 class="colophon-title">Back cover</h2>
+
+  <dl class="colophon">
+    <dt>01 &nbsp; <a href="#hypnagogia">Hypnagogia</a></dt>
+    <dd>Light installation on structure; wood, rope, metal, fabric, blood, sweat, tears, dog.
+        7 ft. Group project, MAT 111 Fundamental Skills with Nefelli Manoudaki. Completed 31 July 2026.</dd>
+
+    <dt>02 &nbsp; <a href="#fusion">Frantic Fusion</a></dt>
+    <dd>Acrylic on canvas, 35 &times; 18 in. Independent. Completed 15 April 2026.</dd>
+
+    <dt>03 &nbsp; <a href="#abigarrado" lang="es">ABIGARRADO</a></dt>
+    <dd>Acrylic on panel, 4 &times; 12 ft. Commissioned by Housing, Dining &amp; Auxiliary Enterprises,
+        UC Santa Barbara. Installed at San Miguel Stage, beside the Recreation Center.
+        Completed 30 May 2026.</dd>
+  </dl>
+
+  <p class="colophon-note">
+    Titles set in Gothic War by Woodcutter Manero. Opening sequence drawn by hand.
+  </p>
+
+  <p class="colophon-contact">
+    Roberto Rejopachí ~ <a href="mailto:RobertoGOrtiz254@gmail.com">RobertoGOrtiz254@gmail.com</a> ~ 2026
+  </p>
+
+</footer>
+
+<!-- ============================================================
+     THE DESCENT ~ the drawing draws itself, then the work rides it.
+     The sigil is all open strokes, so it can do two things nothing
+     else here can: draw itself on, and be travelled along. Each
+     image is assigned one of its paths and moves along that path
+     as you scroll. The targets are the photographs themselves ~
+     no hidden dots to hunt for.
+     ============================================================ -->
+<section id="descent" aria-labelledby="descent-title">
+  <div class="descent-intro column">
+    <p class="track">Gallery</p>
+    <h2 id="descent-title">The making of</h2>
+    <p class="meta">Three faces &middot; each one a way in</p>
+  </div>
+
+  <div class="descent-stage">
+    <div class="wheel">
+      <div class="wheel-base" aria-hidden="true"></div>
+      <div class="wheel-wedges"></div>
+    </div>
+    <p class="descent-hint" aria-hidden="true">choose a face of the sigil</p>
+  </div>
+</section>
+
+<div id="gallery" hidden aria-modal="true" role="dialog" aria-label="Project gallery">
+  <button id="gal-close" type="button" aria-label="Close">&#215;</button>
+
+  <!-- level 1: everything at once -->
+  <div id="gal-grid-wrap">
+    <h3 id="gal-title"></h3>
+    <p id="gal-sub"></p>
+    <ul id="gal-grid"></ul>
+    <p id="gal-out">scroll out or press escape to go back</p>
+  </div>
+
+  <!-- level 2: one image, arrows -->
+  <figure id="gal-figure" hidden>
+    <img id="gal-img" alt="">
+    <figcaption>
+      <span id="gal-count"></span>
+      <span id="gal-cap"></span>
+      <span id="gal-set"></span>
+    </figcaption>
+    <button id="gal-prev" type="button" aria-label="Previous">&#8592;</button>
+    <button id="gal-next" type="button" aria-label="Next">&#8594;</button>
+  </figure>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================
+     COLOUR SPINE
+     ----------------------------------------------------------
+     The page holds one ground colour and one ink colour, and
+     drags them down the record as you scroll: black at the
+     intro, violet-black through Hypnagogia, electric violet at
+     Frantic Fusion, daylight at ABIGARRADO.
+
+     Colours are OKLCH triplets [Lightness, Chroma, Hue] because
+     hue interpolates as a rotation there ~ violet reaches
+     yellow through periwinkle and green instead of through mud.
+
+     THE LEGIBILITY RULE ~ ink lightness never interpolates. It
+     snaps between light and dark the instant the ground crosses
+     INK_FLIP_AT. Interpolating it would guarantee a scroll
+     position where ink and ground share a lightness and the
+     text disappears. Snapping guarantees a lightness gap of at
+     least ~0.38 at every possible scroll position instead, and
+     #wake exists so the snap happens off-text.
+     ========================================================== */
+
+  var INK_LIGHT = 0.97;   // ink lightness over a dark ground
+  var INK_DARK  = 0.14;   // ink lightness over a light ground
+  var INK_FLIP_AT = 0.55; // ground lightness at which ink swaps
+                          // (~the break-even point: raising it starves the
+                          //  light-ink side, lowering it starves the dark)
+
+  /* Smallest lightness gap allowed between dim and ground. Raised to 0.52
+     because the timeline is fixed ~ unlike body copy it is on screen at
+     EVERY scroll position, including the mid-climb where the ground is
+     lightest against light ink. At that point this makes dim collapse all
+     the way to the ink colour, which is the correct answer there. */
+  var MIN_GAP = 0.52;
+
+  /* `anchor` is how far above a section's top, in viewports, that stage
+     becomes fully itself. ABIGARRADO anchors a whole viewport early so
+     the climb into daylight ~ and the ink flip inside it ~ finishes
+     before its heading rises into frame. */
+  /* topo = how present the linework is. veil = how dark the edges are.
+     Both thin out as the record wakes up. */
+  /* THE BLEED ~ topo starts high, not at zero. The intro's last frame and
+     the background layer are the same drawing at the same framing (mask
+     `cover`, scale 1 at scroll 0), so as the black plate and the name fade
+     off, the linework underneath is already standing in exactly the same
+     place. The drawing never transitions ~ everything around it leaves. */
+  var STAGES = {
+    intro:      { anchor: 0.0, ground: [0.00, 0.000, 300], inkHue: [0.010, 300], accent: [0.70, 0.14, 300], topo: 0.52, veil: 0.85 },
+    hypnagogia: { anchor: 0.5, ground: [0.17, 0.045, 295], inkHue: [0.020, 295], accent: [0.68, 0.19,  35], topo: 0.34, veil: 0.80 },
+    fusion:     { anchor: 0.5, ground: [0.40, 0.185, 306], inkHue: [0.040, 306], accent: [0.80, 0.17,  60], topo: 0.24, veil: 0.55 },
+    /* The wake dips the ground back down before daylight ~ the blink you
+       take on waking ~ and holds it dark until the empty gap, so the whole
+       climb, and the ink flip inside it, happens where there is no text. */
+    /* These two anchors are solved, not chosen. With a 112vh gap the flip
+       has to land inside the ~0.12vh window where the viewport is entirely
+       within #wake; 0.2 / 0.75 puts it 0.03vh in, with margin either side.
+       Change #wake's height and these have to be re-solved. */
+    wake:       { anchor: 0.20, ground: [0.31, 0.150, 302], inkHue: [0.040, 302], accent: [0.80, 0.17,  60], topo: 0.20, veil: 0.50 },
+    abigarrado: { anchor: 0.75, ground: [0.93, 0.190, 105], inkHue: [0.060, 300], accent: [0.45, 0.24, 350], topo: 0.10, veil: 0.00 }
+  };
+
+  // Order of the record. Each gets a scroll anchor, measured below.
+  var ORDER = ['intro', 'hypnagogia', 'fusion', 'wake', 'abigarrado'];
+
+  var root = document.documentElement;
+  var intro = document.getElementById('intro');
+  var video = document.getElementById('intro-video');
+  var figures = [].slice.call(document.querySelectorAll('.project figure'));
+  var anchors = [];
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var descent = document.getElementById('descent');
+  var SIGIL_W = 1967;          // the asset's native size, matching style.css
+  var SIGIL_H = 2376;
+  var descentDepth = 0;        // 0 at the mark, 1 at the bottom of the fall
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp01(n) { return n < 0 ? 0 : n > 1 ? 1 : n; }
+  function ease(t) { return t * t * (3 - 2 * t); }           // smoothstep
+  function oklch(L, C, H) { return 'oklch(' + L.toFixed(4) + ' ' + C.toFixed(4) + ' ' + H.toFixed(2) + ')'; }
+
+  /* Where each stage becomes fully itself: when its section's top
+     reaches the middle of the viewport. The intro sits at zero. */
+  function measure() {
+    var vh = window.innerHeight;
+    anchors = ORDER.map(function (name, i) {
+      if (i === 0) return 0;
+      var el = name === 'wake'
+        ? document.getElementById('wake')
+        : document.querySelector('[data-stage="' + name + '"]');
+      return el ? Math.max(0, el.offsetTop - vh * STAGES[name].anchor) : 0;
+    });
+  }
+
+  function paint() {
+    var y = window.scrollY;
+
+    // find the pair of stages we are between
+    var i = 0;
+    while (i < anchors.length - 2 && y >= anchors[i + 1]) i++;
+    var a = STAGES[ORDER[i]];
+    var b = STAGES[ORDER[i + 1]] || a;
+    var span = anchors[i + 1] - anchors[i];
+    var t = span > 0 ? ease(clamp01((y - anchors[i]) / span)) : 0;
+
+    /* ground: interpolated through OKLCH, with a chroma sag in the middle
+       of every transition. The long rotation from violet to yellow passes
+       through cyan, where sRGB simply cannot hold that much chroma ~ the
+       browser clamps, and a clamped colour comes back duller AND hue
+       shifted. Easing saturation down through the turn and back up at the
+       far end keeps the whole path inside the gamut. Endpoints untouched. */
+    var gL = lerp(a.ground[0], b.ground[0], t);
+    var gC = lerp(a.ground[1], b.ground[1], t) * (1 - 0.30 * Math.sin(Math.PI * t));
+    var gH = lerp(a.ground[2], b.ground[2], t);
+
+    // ink: hue and chroma drift, lightness SNAPS (see note above)
+    var iC = lerp(a.inkHue[0], b.inkHue[0], t);
+    var iH = lerp(a.inkHue[1], b.inkHue[1], t);
+    var iL = gL < INK_FLIP_AT ? INK_LIGHT : INK_DARK;
+
+    // dim: ink pulled back toward the ground, but never closer than
+    // MIN_GAP ~ otherwise captions and meta lines go soft mid-descent
+    var dL = lerp(iL, gL, 0.34);
+    dL = iL > gL ? Math.min(iL, Math.max(dL, gL + MIN_GAP))   // never dimmer than the floor,
+                 : Math.max(iL, Math.min(dL, gL - MIN_GAP));  // never darker/lighter than the ink
+
+    var acL = lerp(a.accent[0], b.accent[0], t);
+    var acC = lerp(a.accent[1], b.accent[1], t);
+    var acH = lerp(a.accent[2], b.accent[2], t);
+
+    root.style.setProperty('--ground', oklch(gL, gC, gH));
+    root.style.setProperty('--ink',    oklch(iL, iC, iH));
+    root.style.setProperty('--dim',    oklch(dL, iC, iH));
+    root.style.setProperty('--accent', oklch(acL, acC, acH));
+    root.style.setProperty('--hairline', 'oklch(' + dL.toFixed(4) + ' ' + iC.toFixed(4) + ' ' + iH.toFixed(2) + ' / 0.28)');
+
+    /* ---- atmosphere -------------------------------------------------- */
+
+    // The linework is drawn in the ink colour, so it belongs to whatever
+    // stage you are standing in rather than sitting on top as decoration.
+    root.style.setProperty('--topo-color', oklch(iL, iC * 0.6, iH));
+    root.style.setProperty('--topo-opacity', lerp(a.topo, b.topo, t).toFixed(3));
+    root.style.setProperty('--veil-opacity', lerp(a.veil, b.veil, t).toFixed(3));
+
+    /* One continuous zoom the whole length of the record ~ same structure,
+       deeper in. It MUST start at exactly 1 with no offset: that is what
+       makes the intro's final frame and this layer the same picture, so
+       the handoff reads as a bleed rather than a cut. Scale only ever
+       grows, so the drift never exposes an edge. */
+    var whole = clamp01(y / Math.max(1, docHeight() - window.innerHeight));
+    root.style.setProperty('--topo-scale', (1 + whole * 1.25).toFixed(4));
+    root.style.setProperty('--topo-y', (-whole * 10).toFixed(2) + 'vh');
+
+    // Light falls on the work, not on the words: figures brighten as they
+    // reach the middle of the screen and sink back as they leave.
+    for (var f = 0; f < figures.length; f++) {
+      var r = figures[f].getBoundingClientRect();
+      var mid = r.top + r.height / 2;
+      var reach = (window.innerHeight + r.height) / 2;
+      var off = (window.innerHeight / 2 - mid) / window.innerHeight;
+      var lit = 1 - clamp01(Math.abs(mid - window.innerHeight / 2) / Math.max(1, reach));
+      figures[f].style.setProperty('--lit', ease(lit).toFixed(3));
+      // where the figure WANTS to sit; drift() eases it there over time
+      drift[f].target = Math.max(-26, Math.min(26, off * 46));
+    }
+
+    /* ---- the descent ------------------------------------------------- */
+    if (descent) {
+      var dTop = descent.offsetTop;
+      var dRun = Math.max(1, descent.offsetHeight - window.innerHeight);
+      var d = clamp01((y - dTop) / dRun);
+      var eased = ease(d);
+
+      /* It settles at a size that FITS the screen ~ it is an ornament and,
+         soon, the armature the gallery hangs on. It is not a hole to fall
+         through: zooming past the frame was motion without information,
+         because a scanned drawing has no new structure at depth. What
+         earns a zoom is something waiting at the bottom of it. */
+      var fit = (window.innerHeight * 0.78) / SIGIL_H;
+      root.style.setProperty('--sigil-scale', lerp(fit * 0.82, fit, eased).toFixed(4));
+
+      // the linework should own the screen down here ~ fade the background
+      // drawing out so two versions of the same hand are not competing
+      root.style.setProperty('--topo-opacity', (lerp(a.topo, b.topo, t) * (1 - d)).toFixed(3));
+      descentDepth = d;
+    }
+
+    // timeline head + which track you are currently inside.
+    // Normalised to where the RECORD ends, not the document ~ otherwise the
+    // rail reads three-quarters full when you have finished reading.
+    var recordEnd = Math.max(1, (descent ? descent.offsetTop : docHeight()) - window.innerHeight);
+    root.style.setProperty('--tl-progress', (clamp01(y / recordEnd) * 100).toFixed(2) + '%');
+    var mid = y + window.innerHeight * 0.4;
+    var current = null;
+    for (var s = 0; s < trackEls.length; s++) {
+      if (trackEls[s].el.offsetTop <= mid) current = trackEls[s].name;
+    }
+    if (current !== currentTrack) {
+      currentTrack = current;
+      for (var n = 0; n < ticks.length; n++) {
+        ticks[n].classList.toggle('is-current', ticks[n].getAttribute('data-for') === current);
+      }
+    }
+
+    // intro fades across the first two thirds of a screen
+    if (intro) {
+      var p = clamp01(y / (window.innerHeight * 0.7));
+      intro.style.opacity = String(1 - p);
+      intro.classList.toggle('is-gone', p >= 1);
+    }
+  }
+
+  /* ==========================================================
+     DRIFT ~ the figures lag behind the scroll and settle, instead
+     of being nailed to it. Each one eases toward its target a
+     fraction per frame, so a flick of the wheel arrives late and
+     comes to rest slowly. Suspended, not pinned.
+     Runs only while something is still moving.
+     ========================================================== */
+  var drift = figures.map(function () { return { cur: 0, target: 0 }; });
+  var drifting = false;
+
+  function stepDrift() {
+    var moving = false;
+    for (var i = 0; i < drift.length; i++) {
+      var d = drift[i];
+      d.cur += (d.target - d.cur) * 0.055;          // the lag
+      if (Math.abs(d.target - d.cur) > 0.04) moving = true;
+      figures[i].style.setProperty('--drift', d.cur.toFixed(2) + 'px');
+    }
+    if (moving) { requestAnimationFrame(stepDrift); } else { drifting = false; }
+  }
+
+  function wakeDrift() {
+    if (!drifting && !reduced && figures.length) { drifting = true; requestAnimationFrame(stepDrift); }
+  }
+
+  /* ==========================================================
+     THE CURSOR IN THE LINES
+     The zoom origin follows the pointer, so moving the mouse
+     slides the whole structure around it ~ that parallax is what
+     sells "I am inside this", where a centred zoom just reads as
+     something getting bigger. Eased, so it trails the hand.
+     Deeper in the fall it tracks further, because at that scale
+     a small movement should carry you a long way.
+     ========================================================== */
+  var aimX = 0, aimY = 0, curX = 0, curY = 0, tracking = false;
+
+  function stepTrack() {
+    curX += (aimX - curX) * 0.05;
+    curY += (aimY - curY) * 0.05;
+    root.style.setProperty('--sigil-px', curX.toFixed(1) + 'px');
+    root.style.setProperty('--sigil-py', curY.toFixed(1) + 'px');
+    if (Math.abs(aimX - curX) > 0.2 || Math.abs(aimY - curY) > 0.2) {
+      requestAnimationFrame(stepTrack);
+    } else { tracking = false; }
+  }
+
+  if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('pointermove', function (e) {
+      /* A small lean toward the cursor, in pixels, NOT a shifted zoom
+         origin ~ an origin offset gets multiplied by the scale, so it
+         throws the whole mark off screen the moment it grows. */
+      var reach = 22;
+      aimX = ((e.clientX / window.innerWidth) - 0.5) * 2 * reach;
+      aimY = ((e.clientY / window.innerHeight) - 0.5) * 2 * reach;
+      if (!tracking) { tracking = true; requestAnimationFrame(stepTrack); }
+    }, { passive: true });
+  }
+
+  function docHeight() {
+    return document.documentElement.scrollHeight;
+  }
+
+  /* Timeline ticks are placed from the real section offsets, so replacing
+     the rail with artwork later does not mean re-deriving any positions. */
+  var ticks = [].slice.call(document.querySelectorAll('.tl-tick'));
+  var trackEls = ticks.map(function (t) {
+    return { name: t.getAttribute('data-for'), el: document.getElementById(t.getAttribute('data-for')) };
+  }).filter(function (t) { return t.el; });
+  var currentTrack = null;
+
+  function placeTicks() {
+    var total = Math.max(1, docHeight() - window.innerHeight);
+    ticks.forEach(function (tick) {
+      var el = document.getElementById(tick.getAttribute('data-for'));
+      if (!el) return;
+      var at = clamp01((el.offsetTop - window.innerHeight * 0.5) / total);
+      tick.style.top = (at * 100).toFixed(2) + '%';
+    });
+  }
+
+  /* Hold the frame id, not a boolean. A "ticking" flag that is only cleared
+     inside the callback wedges permanently if that frame never arrives ~
+     which is exactly what happens when the tab is backgrounded mid-scroll.
+     The colour engine then stops for good and the page is left frozen on
+     whatever stage it last painted. Keeping the id means the pending frame
+     can be cancelled and re-armed on the way back in. */
+  var rafId = 0;
+  function onScroll() {
+    wakeDrift();
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(function () { rafId = 0; paint(); });
+  }
+
+  function remeasure() { measure(); placeTicks(); paint(); wakeDrift(); }
+
+  remeasure();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', remeasure, { passive: true });
+  window.addEventListener('load', remeasure);
+
+  /* ==========================================================
+     TEXT REVEAL
+     Words rise once, on first entry, and then stay at full
+     strength. Deliberately NOT tied to scroll position like the
+     figures are ~ continuously dimming text would undo the
+     contrast floor the colour spine exists to guarantee.
+     ========================================================== */
+  var toReveal = [].slice.call(document.querySelectorAll(
+    '.project .track, .project h2, .project .meta, .project figure, .project > p, footer > *'
+  ));
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    toReveal.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    toReveal.forEach(function (el) { el.classList.add('reveal'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.04 });
+    toReveal.forEach(function (el) { io.observe(el); });
+
+    /* Safety net. Anything resting in the last sliver of the page can
+       never satisfy a negative bottom margin ~ the page has run out of
+       scroll, so it never intersects and stays invisible forever. That
+       is where the contact line lives. At the bottom, reveal the rest. */
+    var revealRest = function () {
+      if (window.scrollY + window.innerHeight >= docHeight() - 8) {
+        toReveal.forEach(function (el) {
+          if (!el.classList.contains('is-in')) { el.classList.add('is-in'); io.unobserve(el); }
+        });
+        window.removeEventListener('scroll', revealRest);
+      }
+    };
+    window.addEventListener('scroll', revealRest, { passive: true });
+    revealRest();
+  }
+
+  /* ==========================================================
+     INTRO VIDEO
+     Phones often refuse autoplay even when muted + playsinline.
+     Nudge it, then check whether it actually moved ~ if not, fall
+     back to the finished drawing as a still, so the opening is
+     never just a black screen with a name on it.
+     ========================================================== */
+  if (video) {
+    var tryPlay = function () {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    tryPlay();
+
+    setTimeout(function () {
+      if (video.currentTime < 0.2 || video.paused) intro.classList.add('no-video');
+    }, 900);
+
+    ['pointerdown', 'touchstart'].forEach(function (evt) {
+      window.addEventListener(evt, function once() {
+        window.removeEventListener(evt, once);
+        if (video.paused && !video.ended) { intro.classList.remove('no-video'); tryPlay(); }
+      }, { once: true, passive: true });
+    });
+  }
+})();
+</script>
+
+
+<script>
+/* ==========================================================
+   THE DESCENT ~ draw-on entrance, then the procession
+   The sigil has zero closed paths ~ all open strokes. That rules
+   out clipping pictures into it, and makes these two natural:
+   stroke-dasharray draws each line on, and getPointAtLength lets
+   an image ride one.
+   ========================================================== */
+(function () {
+  'use strict';
+
+  var SETS = {
+    abigarrado: { label: 'ABIGARRADO', dir: 'mural/', thumb: '_thumb', shots: [
+      ['p01','The primed panel, before anything'],
+      ['p02','First blocking ~ pale washes find the horizon'],
+      ['p03','Colour saturates; the mass on the left arrives'],
+      ['p04','The sky turns; magenta enters'],
+      ['p05','Full chroma across the panel'],
+      ['p06','Working into the rock forms'],
+      ['p07','Depth in the cliffs'],
+      ['p08','Detail passes on the foreground'],
+      ['p09','Nearly there'],
+      ['p10','Finished in the studio'],
+      ['p11','ABIGARRADO, complete'],
+      ['p12','San Miguel Stage, UC Santa Barbara']
+    ]},
+    hypnagogia: { label: 'Hypnagogia', dir: '', thumb: '_800', shots: [
+      ['hypnagogia_01','Projected grid mapped across the structure'],
+      ['hypnagogia_02','Hypnagogic ripples, second state']
+    ]},
+    fusion: { label: 'Frantic Fusion', dir: '', thumb: '_800', shots: [
+      ['fusion_01','Acrylic on canvas, 35 x 18 in.']
+    ]},
+  };
+  /* One face per project. Add a project here and the wheel re-cuts itself
+     into that many sectors ~ nothing else needs changing. */
+  var ORDER = ['abigarrado','hypnagogia','fusion'];
+
+  var section = document.getElementById('descent');
+  var wheel   = document.querySelector('.wheel');
+  var base    = document.querySelector('.wheel-base');
+  var wedgesEl= document.querySelector('.wheel-wedges');
+  var gallery = document.getElementById('gallery');
+  if (!section || !wheel || !base || !wedgesEl || !gallery) return;
+
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function src(set, name, thumb) {
+    return 'media/' + set.dir + name + (thumb ? set.thumb : '') + '.jpg';
+  }
+
+  /* One sector per project, so adding a fourth just works. Start at the
+     top so a wedge points at the spire the way the drawing does. */
+  var KEYS = ORDER;
+  var N = KEYS.length;
+  var svgText = '';
+
+  function sectorPolygon(i) {
+    var span = 360 / N;
+    var a0 = -90 - span/2 + i*span;
+    var pts = ['50% 50%'];
+    var R = 82;                       // past the corners; the box clips it
+    for (var a = a0; a <= a0 + span + 0.001; a += span/14) {
+      var r = a * Math.PI/180;
+      pts.push((50 + Math.cos(r)*R).toFixed(2) + '% ' + (50 + Math.sin(r)*R).toFixed(2) + '%');
+    }
+    return 'polygon(' + pts.join(',') + ')';
+  }
+  function sectorCentre(i) {
+    var span = 360 / N;
+    var a = (-90 - span/2 + i*span + span/2) * Math.PI/180;
+    return { x: 50 + Math.cos(a)*34, y: 50 + Math.sin(a)*34 };
+  }
+
+  function buildWedges() {
+    KEYS.forEach(function (key, i) {
+      var set = SETS[key];
+      var c = sectorCentre(i);
+
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wedge';
+      b.style.clipPath = sectorPolygon(i);
+      b.style.webkitClipPath = sectorPolygon(i);
+      b.style.setProperty('--wx', c.x + '%');
+      b.style.setProperty('--wy', c.y + '%');
+      b.setAttribute('aria-label', set.label + ' ~ ' + set.shots.length + ' images');
+
+      var artWrap = document.createElement('span');
+      artWrap.className = 'wedge-art';
+      artWrap.innerHTML = svgText;
+      var sv = artWrap.querySelector('svg');
+      if (sv) { sv.removeAttribute('width'); sv.removeAttribute('height'); }
+
+      var wash = document.createElement('span');
+      wash.className = 'wedge-wash';
+
+      var lab = document.createElement('span');
+      lab.className = 'wedge-label';
+      lab.innerHTML = set.label + '<span class="wedge-count">' + set.shots.length +
+                      (set.shots.length === 1 ? ' image' : ' images') + '</span>';
+
+      b.appendChild(artWrap); b.appendChild(wash); b.appendChild(lab);
+      b.addEventListener('click', function () { dive(key, c); });
+      wedgesEl.appendChild(b);
+    });
+  }
+
+  /* the drawing draws itself in, bottom to top */
+  var strokes = [];
+  function prepareBase() {
+    base.innerHTML = svgText;
+    var sv = base.querySelector('svg');
+    if (!sv) return;
+    sv.removeAttribute('width'); sv.removeAttribute('height');
+    strokes = [].slice.call(sv.querySelectorAll('path')).map(function (p) {
+      var L = 0, y = 0;
+      try { L = p.getTotalLength(); var bb = p.getBBox(); y = bb.y + bb.height/2; } catch (e) {}
+      return { el: p, len: L, y: y };
+    }).filter(function (st) { return st.len > 0; });
+    strokes.sort(function (x, y) { return y.y - x.y; });
+    strokes.forEach(function (st, i) {
+      st.el.style.strokeDasharray  = st.len + ' ' + st.len;
+      st.el.style.strokeDashoffset = reduced ? 0 : st.len;
+      st.el.style.transitionDelay  = (i * 6) + 'ms';
+    });
+  }
+  function drawOn() { strokes.forEach(function (st) { st.el.style.strokeDashoffset = 0; }); }
+
+  fetch('media/sigil.svg')
+    .then(function (r) { return r.text(); })
+    .then(function (txt) {
+      svgText = txt;
+      prepareBase();
+      buildWedges();
+      if (reduced || !('IntersectionObserver' in window)) { drawOn(); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { drawOn(); io.disconnect(); } });
+      }, { threshold: 0.2 });
+      io.observe(wheel);
+    })
+    .catch(function () {});
+
+  /* ---- the trap door --------------------------------------- */
+  function dive(key, c) {
+    if (reduced) { openGallery(key); return; }
+    wheel.classList.add('is-diving');
+    // pull that sector toward the middle of the screen and push through it
+    wheel.style.transformOrigin = c.x + '% ' + c.y + '%';
+    wheel.style.transform = 'scale(3.2)';
+    wheel.style.opacity = '0';
+    setTimeout(function () { openGallery(key); }, 480);
+  }
+  function surface() {
+    wheel.classList.remove('is-diving');
+    wheel.style.transform = '';
+    wheel.style.opacity = '';
+  }
+
+  /* ---- gallery, two levels --------------------------------- */
+  var grid = document.getElementById('gal-grid'),
+      gTitle = document.getElementById('gal-title'),
+      gSub = document.getElementById('gal-sub'),
+      wrap = document.getElementById('gal-grid-wrap'),
+      fig = document.getElementById('gal-figure'),
+      gImg = document.getElementById('gal-img'),
+      gCap = document.getElementById('gal-cap'),
+      gCount = document.getElementById('gal-count'),
+      gSet = document.getElementById('gal-set');
+  var cur = null, at = 0, lastFocus = null;
+
+  function openGallery(key) {
+    cur = SETS[key];
+    gTitle.textContent = cur.label;
+    gSub.textContent = cur.shots.length + (cur.shots.length === 1 ? ' image' : ' images');
+    grid.innerHTML = '';
+    cur.shots.forEach(function (sh, j) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      var im = document.createElement('img');
+      im.src = src(cur, sh[0], true); im.alt = sh[1];
+      im.loading = 'lazy'; im.decoding = 'async';
+      var cap = document.createElement('span');
+      cap.className = 'g-cap'; cap.textContent = sh[1];
+      b.appendChild(im); b.appendChild(cap);
+      b.addEventListener('click', function () { showOne(j); });
+      li.appendChild(b); grid.appendChild(li);
+    });
+    lastFocus = document.activeElement;
+    fig.hidden = true;
+    gallery.hidden = false;
+    gallery.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('gal-close').focus();
+  }
+
+  function showOne(i) {
+    at = (i + cur.shots.length) % cur.shots.length;
+    gImg.src = src(cur, cur.shots[at][0], false);
+    gImg.alt = cur.shots[at][1];
+    gCap.textContent = cur.shots[at][1];
+    gCount.textContent = (at+1) + ' / ' + cur.shots.length;
+    gSet.textContent = cur.label;
+    fig.hidden = false;
+  }
+
+  function closeAll() {
+    gallery.hidden = true;
+    fig.hidden = true;
+    document.body.style.overflow = '';
+    surface();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function back() { if (!fig.hidden) { fig.hidden = true; } else { closeAll(); } }
+
+  document.getElementById('gal-close').addEventListener('click', back);
+  document.getElementById('gal-prev').addEventListener('click', function(){ showOne(at-1); });
+  document.getElementById('gal-next').addEventListener('click', function(){ showOne(at+1); });
+
+  addEventListener('keydown', function (e) {
+    if (gallery.hidden) return;
+    if (e.key === 'Escape') { back(); }
+    else if (!fig.hidden && e.key === 'ArrowRight') { showOne(at+1); e.preventDefault(); }
+    else if (!fig.hidden && e.key === 'ArrowLeft')  { showOne(at-1); e.preventDefault(); }
+  });
+
+  /* "scroll back out" ~ an upward wheel gesture at the top of the grid
+     climbs back out of the trap door, the same way you came in. */
+  gallery.addEventListener('wheel', function (e) {
+    if (!fig.hidden) return;
+    if (e.deltaY < -18 && gallery.scrollTop <= 0) closeAll();
+  }, { passive: true });
+
+})();
+</script>
+
+</body>
+</html>
