@@ -25,7 +25,12 @@
      Costs nothing to ship ~ ui-monospace is SF Mono on macOS, Menlo
      as fallback, Consolas on Windows. */
   --font-display: "Gothic War", "Times New Roman", serif;
-  --font-text: "Clash Display", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Helvetica Neue by name only ~ NOT embedded. The files are Linotype's,
+     all rights reserved, and serving them would need a paid web licence.
+     Called this way it costs nothing and needs no licence: macOS and iOS
+     have it installed, so it renders for real there; everywhere else the
+     stack falls through to the closest thing that machine has. */
+  --font-text: "Helvetica Neue", Helvetica, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-data: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --column: 42rem;
@@ -35,22 +40,6 @@
   --topo-scale: 1;
   --topo-y: 0vh;
   --veil-opacity: 0.85;
-}
-
-@font-face {
-  font-family: "Clash Display";
-  src: url("clash-regular.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Clash Display";
-  src: url("clash-medium.woff2") format("woff2");
-  font-weight: 500; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Clash Display";
-  src: url("clash-semibold.woff2") format("woff2");
-  font-weight: 600; font-style: normal; font-display: swap;
 }
 
 @font-face {
@@ -380,8 +369,8 @@ header p {
 .bleed figcaption { margin-top: 0.9rem; }   /* .column re-centres it */
 
 .project > p {
-  font-size: 1.125rem;      /* Clash sits a little small at 17px */
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.62;
   max-width: 34rem;
   text-wrap: pretty;      /* no single-word last lines */
 }
