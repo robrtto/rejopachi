@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- bump ?v= whenever you edit style.css, or the browser will serve you a stale copy -->
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=45">
   <link rel="preload" href="gothic-war.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- if JS is off, don't trap the visitor behind an overlay that can't fade -->
@@ -40,7 +40,7 @@
          poster="media/wves_poster.jpg"
          autoplay muted playsinline preload="auto"></video>
   <div id="intro-name">Roberto Rejopachí</div>
-  <div id="intro-hint">scroll</div>
+  <div id="intro-hint" aria-hidden="true"><span class="thread"></span></div>
 </div>
 <div id="intro-spacer"></div>
 
@@ -200,7 +200,14 @@
     <a href="https://www.youtube.com/@ABTWart" target="_blank" rel="noopener noreferrer">YouTube</a>
   </p>
 
+  <!-- The book closes here. A printer's terminal mark, then nothing ~
+       whatever follows has to introduce itself as something else. -->
+  <p class="colophon-end" aria-hidden="true">&#9670;</p>
 </footer>
+
+<!-- The gap after the book. Long enough that the ending reads as an
+     ending rather than a section break. -->
+<div id="after-book" aria-hidden="true"></div>
 
 <!-- ============================================================
      THE DESCENT ~ the drawing draws itself, then the work rides it.
@@ -212,9 +219,8 @@
      ============================================================ -->
 <section id="descent" aria-labelledby="descent-title">
   <div class="descent-intro column">
-    <p class="track">Gallery</p>
-    <h2 id="descent-title">The making of</h2>
-    <p class="meta">Four faces &middot; each one a way in</p>
+    <h2 id="descent-title">Four faces</h2>
+    <p class="meta">each one a way in</p>
   </div>
 
   <div class="descent-stage">
@@ -234,7 +240,7 @@
     <h3 id="gal-title"></h3>
     <p id="gal-sub"></p>
     <ul id="gal-grid"></ul>
-    <p id="gal-out">scroll out or press escape to go back</p>
+    <p id="gal-out">&#8593;&nbsp;&nbsp;back to the sigil</p>
   </div>
 
   <!-- level 2: one image, arrows -->

@@ -506,6 +506,19 @@ footer {
 .colophon-note { padding-top: 1.5rem; border-top: 1px solid var(--hairline); }
 .colophon-contact { margin-top: 0.5rem; }
 
+/* The book ends. A small centred mark, generous air around it, and then
+   a long emptiness ~ so the gallery that follows cannot be mistaken for
+   one more section of the same document. */
+.colophon-end {
+  margin: 4.5rem 0 0;
+  font-size: 0.6rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--dim);
+  opacity: 0.5;
+}
+#after-book { height: 62vh; }
+
 @media (prefers-reduced-motion: reduce) {
   #intro video { display: none; }
   #intro { background: #000 url("media/wves_poster.jpg") center / cover no-repeat; }
@@ -568,17 +581,33 @@ footer {
   animation: intro-name-in 1.6s ease-out 2.2s forwards;
 }
 
+/* No instruction. A single thread lets itself down out of the drawing ~
+   the environment saying "there is further" instead of the page saying
+   "SCROLL". Discoverable rather than told. */
 #intro-hint {
   position: absolute;
   z-index: 1;
-  bottom: 2.25rem;
-  font-family: var(--font-data);
-  font-size: 0.7rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: 5.5rem;
+  transform: translateX(-50%);
+  overflow: hidden;
   opacity: 0;
   animation: intro-name-in 1.2s ease-out 4.2s forwards;
+}
+#intro-hint .thread {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+              rgba(255,255,255,0) 0%,
+              rgba(255,255,255,0.5) 45%,
+              rgba(255,255,255,0) 100%);
+  animation: thread-fall 3.6s ease-in-out infinite;
+}
+@keyframes thread-fall {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
 }
 
 @keyframes intro-name-in {
@@ -762,123 +791,152 @@ footer {
   .wheel-base path { transition: none; }
 }
 
-/* ---------- gallery ~ two levels ---------------------------- */
-/* Level 1 is the trap door landing: every photograph of that piece at
-   once. Level 2 is one of them, large. Escape steps back up a level. */
+/* ---------- gallery ~ its own room --------------------------- */
+/* Deliberately NOT the site's palette. The record runs black -> violet ->
+   daylight; this is a cold slate that belongs to none of those stages, so
+   arriving here reads as leaving the book rather than turning its page.
+   Own ground, own type scale, own spacing unit. */
 
 #gallery {
+  --room-ground: oklch(0.13 0.018 265);
+  --room-ink:    oklch(0.93 0.012 265);
+  --room-dim:    oklch(0.66 0.015 265);
+  --room-edge:   oklch(0.93 0.012 265 / 0.16);
+  --room-gap:    clamp(1.4rem, 3vw, 3rem);
+
   position: fixed;
   inset: 0;
   z-index: 300;
   overflow-y: auto;
-  padding: clamp(1.2rem, 4vw, 3rem);
-  background: color-mix(in oklab, var(--ground) 10%, black);
-  animation: gal-in 420ms cubic-bezier(.2,.7,.3,1);
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.2rem, 4vw, 3.5rem) clamp(3rem, 8vw, 6rem);
+  background: var(--room-ground);
+  color: var(--room-ink);
+  animation: room-in 520ms cubic-bezier(.2,.7,.3,1);
 }
 #gallery[hidden] { display: none; }
-@keyframes gal-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+
+/* Arriving through the wedge, not fading up: the room opens outward. */
+@keyframes room-in {
+  from { opacity: 0; clip-path: circle(12% at 50% 45%); }
+  to   { opacity: 1; clip-path: circle(140% at 50% 45%); }
+}
 
 #gal-title {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.5rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-size: clamp(2.4rem, 8vw, 5rem);
   font-weight: normal;
-  line-height: 1;
-  color: oklch(0.92 0.02 300);
+  line-height: 0.95;
+  color: var(--room-ink);
   text-align: center;
 }
 #gal-sub {
-  margin: 0 0 2.2rem;
+  margin: 0 0 clamp(3rem, 7vw, 5.5rem);
   font-family: var(--font-data);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.66rem;
+  letter-spacing: 0.34em;      /* wider than anywhere in the book */
   text-transform: uppercase;
-  color: oklch(0.66 0.02 300);
+  color: var(--room-dim);
   text-align: center;
 }
 
+/* Staggered rather than a uniform grid ~ the book is a column, this is
+   a wall. Every third plate runs wide, so the eye moves unevenly. */
 #gal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--room-gap);
   margin: 0 auto;
   padding: 0;
-  max-width: 88rem;
+  max-width: 92rem;
   list-style: none;
 }
+#gal-grid li:nth-child(3n+1) { grid-column: span 2; }
+@media (max-width: 44rem) { #gal-grid li:nth-child(3n+1) { grid-column: span 1; } }
+
 #gal-grid button {
   display: block; width: 100%; padding: 0;
-  border: 1px solid oklch(0.9 0.02 300 / 0.18);
-  background: none; cursor: pointer;
-  transition: transform 240ms cubic-bezier(.2,.7,.3,1), border-color 200ms;
+  border: 0; background: none; cursor: pointer;
+  text-align: left;
 }
-#gal-grid img { display: block; width: 100%; height: 11rem; object-fit: cover; }
-#gal-grid figcaption,
+#gal-grid img {
+  display: block; width: 100%;
+  height: clamp(11rem, 22vw, 19rem);
+  object-fit: cover;
+  outline: 1px solid var(--room-edge);
+  outline-offset: -1px;
+  filter: saturate(0.92);
+  transition: filter 300ms ease-out, outline-color 300ms ease-out;
+}
+#gal-grid li:nth-child(3n+1) img { height: clamp(13rem, 28vw, 24rem); }
+#gal-grid button:hover img,
+#gal-grid button:focus-visible img { filter: saturate(1.05); outline-color: var(--room-ink); }
+
 #gal-grid .g-cap {
   display: block;
-  padding: 0.5rem 0.6rem 0.65rem;
+  padding: 0.7rem 0 0;
   font-family: var(--font-text);
-  font-size: 0.8rem;
-  line-height: 1.35;
-  text-align: left;
-  color: oklch(0.82 0.02 300);
-}
-#gal-grid button:hover, #gal-grid button:focus-visible {
-  transform: translateY(-3px); border-color: var(--accent);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--room-dim);
+  max-width: 26rem;
 }
 
 #gal-out {
-  margin: 2.6rem 0 0;
+  margin: clamp(3.5rem, 8vw, 6rem) 0 0;
   font-family: var(--font-data);
-  font-size: 0.62rem;
-  letter-spacing: 0.24em;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: oklch(0.6 0.02 300);
+  color: var(--room-dim);
+  opacity: 0.7;
   text-align: center;
 }
 
-/* level 2 */
+/* level 2 ~ one plate, alone */
 #gal-figure {
   position: fixed;
   inset: 0;
   margin: 0;
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 4vw, 3rem);
-  background: color-mix(in oklab, var(--ground) 6%, black);
+  padding: clamp(1.4rem, 5vw, 4rem);
+  background: color-mix(in oklab, var(--room-ground) 82%, black);
   z-index: 2;
 }
 #gal-figure[hidden] { display: none; }
 #gal-img {
-  max-width: 100%; max-height: 74vh; width: auto;
-  border: 1px solid oklch(0.9 0.02 300 / 0.22);
+  max-width: 100%; max-height: 72vh; width: auto;
+  outline: 1px solid var(--room-edge);
+  outline-offset: -1px;
 }
 #gal-figure figcaption {
-  display: flex; gap: 1rem; align-items: baseline; justify-content: center;
+  display: flex; gap: 1.2rem; align-items: baseline; justify-content: center;
   flex-wrap: wrap;
-  margin-top: 1.1rem;
+  margin-top: 1.3rem;
   font-family: var(--font-text);
   font-size: 1rem;
-  color: oklch(0.9 0.02 300);
+  color: var(--room-ink);
 }
-#gal-count { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); white-space: nowrap; }
-#gal-set   { font-family: var(--font-data); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: oklch(0.66 0.02 300); white-space: nowrap; }
+#gal-count { font-family: var(--font-data); font-size: 0.68rem; letter-spacing: 0.2em; color: var(--room-dim); white-space: nowrap; }
+#gal-set   { font-family: var(--font-data); font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--room-dim); white-space: nowrap; }
 
 #gal-close, #gal-prev, #gal-next {
   position: fixed;
-  width: 2.8rem; height: 2.8rem;
-  font-size: 1.2rem; line-height: 1;
-  color: oklch(0.9 0.02 300);
-  background: color-mix(in oklab, var(--ground) 10%, black);
-  border: 1px solid oklch(0.9 0.02 300 / 0.3);
+  width: 2.9rem; height: 2.9rem;
+  font-size: 1.1rem; line-height: 1;
+  color: var(--room-ink);
+  background: color-mix(in oklab, var(--room-ground) 70%, transparent);
+  border: 1px solid var(--room-edge);
   border-radius: 50%;
   cursor: pointer;
   z-index: 3;
+  transition: border-color 200ms;
 }
-#gal-close { top: clamp(0.75rem,2vw,1.5rem); right: clamp(0.75rem,2vw,1.5rem); }
-#gal-prev  { left: clamp(0.75rem,2vw,1.5rem); top: 50%; transform: translateY(-50%); }
-#gal-next  { right: clamp(0.75rem,2vw,1.5rem); top: 50%; transform: translateY(-50%); }
-#gal-close:hover, #gal-prev:hover, #gal-next:hover { border-color: oklch(0.9 0.02 300); }
+#gal-close { top: clamp(0.9rem,2.4vw,1.8rem); right: clamp(0.9rem,2.4vw,1.8rem); }
+#gal-prev  { left: clamp(0.9rem,2.4vw,1.8rem); top: 50%; transform: translateY(-50%); }
+#gal-next  { right: clamp(0.9rem,2.4vw,1.8rem); top: 50%; transform: translateY(-50%); }
+#gal-close:hover, #gal-prev:hover, #gal-next:hover { border-color: var(--room-ink); }
 
 @media (max-width: 640px) {
   .rider button { width: 3.6rem; }
