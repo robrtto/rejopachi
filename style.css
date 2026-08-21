@@ -372,6 +372,28 @@ header p {
 
 /* --drift is eased toward its target in JS, so the work lags the scroll
    by a beat and settles ~ suspended rather than pinned to the page. */
+/* ---------- paired figures ---------------------------------- */
+/* Two portrait shots stacked run to nearly two full screens on a desktop,
+   which is why Hypnagogia felt heavy. Side by side on a wide viewport they
+   read as one work seen twice ~ which is what they are. The pair breaks a
+   little past the reading column so neither shot ends up stamp-sized.
+   ABIGARRADO stays the exception: 12 feet of wall earns full bleed. */
+@media (min-width: 62rem) {
+  figure.pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+    width: min(52rem, calc(100vw - 8rem));
+    margin-left: 50%;
+    /* keeps the scroll-drift working while breaking out of the column */
+    transform: translateX(-50%) translate3d(0, var(--drift, 0px), 0);
+  }
+  figure.pair img { width: 100%; height: auto; }
+  figure.pair img + img { margin-top: 0; }
+  figure.pair figcaption { grid-column: 1 / -1; }
+}
+
+
 figure {
   margin: 2rem 0;
   --lit: 1;
