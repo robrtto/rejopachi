@@ -20,8 +20,9 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- bump ?v= whenever you edit style.css, or the browser will serve you a stale copy -->
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=43">
   <link rel="preload" href="gothic-war.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="clash-regular.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- if JS is off, don't trap the visitor behind an overlay that can't fade -->
   <noscript><style>#intro, #intro-spacer { display: none; }</style></noscript>
@@ -194,6 +195,12 @@
     Roberto Rejopachí ~ <a href="mailto:RobertoGOrtiz254@gmail.com">RobertoGOrtiz254@gmail.com</a> ~ 2026
   </p>
 
+  <p class="colophon-contact">
+    <a href="https://www.instagram.com/abtw.art/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    &nbsp;~&nbsp;
+    <a href="https://www.youtube.com/@ABTWart" target="_blank" rel="noopener noreferrer">YouTube</a>
+  </p>
+
 </footer>
 
 <!-- ============================================================
@@ -208,7 +215,7 @@
   <div class="descent-intro column">
     <p class="track">Gallery</p>
     <h2 id="descent-title">The making of</h2>
-    <p class="meta">Three faces &middot; each one a way in</p>
+    <p class="meta">Four faces &middot; each one a way in</p>
   </div>
 
   <div class="descent-stage">
@@ -637,32 +644,53 @@
 (function () {
   'use strict';
 
+  /* Each shot is [path-without-extension, caption, thumb-suffix].
+     Carrying the path per-shot means a set can mix folders ~ the finished
+     work lives in media/, the process shots in media/bts/, the older work
+     in media/archive/ ~ without a set-wide prefix to fight. */
   var SETS = {
-    abigarrado: { label: 'ABIGARRADO', dir: 'mural/', thumb: '_thumb', shots: [
-      ['p01','The primed panel, before anything'],
-      ['p02','First blocking ~ pale washes find the horizon'],
-      ['p03','Colour saturates; the mass on the left arrives'],
-      ['p04','The sky turns; magenta enters'],
-      ['p05','Full chroma across the panel'],
-      ['p06','Working into the rock forms'],
-      ['p07','Depth in the cliffs'],
-      ['p08','Detail passes on the foreground'],
-      ['p09','Nearly there'],
-      ['p10','Finished in the studio'],
-      ['p11','ABIGARRADO, complete'],
-      ['p12','San Miguel Stage, UC Santa Barbara']
+    abigarrado: { label: 'ABIGARRADO', shots: [
+      ['mural/p01','The primed panel, before anything','_thumb'],
+      ['mural/p02','First blocking ~ pale washes find the horizon','_thumb'],
+      ['mural/p03','Colour saturates; the mass on the left arrives','_thumb'],
+      ['mural/p04','The sky turns; magenta enters','_thumb'],
+      ['mural/p05','Full chroma across the panel','_thumb'],
+      ['mural/p06','Working into the rock forms','_thumb'],
+      ['mural/p07','Depth in the cliffs','_thumb'],
+      ['mural/p08','Detail passes on the foreground','_thumb'],
+      ['mural/p09','Nearly there','_thumb'],
+      ['mural/p10','Finished in the studio','_thumb'],
+      ['mural/p11','ABIGARRADO, complete','_thumb'],
+      ['mural/p12','San Miguel Stage, UC Santa Barbara','_thumb']
     ]},
-    hypnagogia: { label: 'Hypnagogia', dir: '', thumb: '_800', shots: [
-      ['hypnagogia_01','Projected grid mapped across the structure'],
-      ['hypnagogia_02','Hypnagogic ripples, second state']
+    hypnagogia: { label: 'Hypnagogia', shots: [
+      ['bts/hyp_b1','Sketchbook: the structure at 7-8 ft','_thumb'],
+      ['bts/hyp_b2','Frame up, rope web laid across the hexagon','_thumb'],
+      ['bts/hyp_b3','First skin ~ the red mesh goes on','_thumb'],
+      ['bts/hyp_b4','Inside: the woven floor and the centre platform','_thumb'],
+      ['hypnagogia_01','Projected grid mapped across the structure','_800'],
+      ['hypnagogia_02','Hypnagogic ripples, second state','_800'],
+      ['bts/hyp_b5','Open, occupied, and lit','_thumb']
     ]},
-    fusion: { label: 'Frantic Fusion', dir: '', thumb: '_800', shots: [
-      ['fusion_01','Acrylic on canvas, 35 x 18 in.']
+    fusion: { label: 'Frantic Fusion', shots: [
+      ['bts/fusion_b1','In the studio, on the easel','_thumb'],
+      ['bts/fusion_b2','Taken out to the field above Santa Barbara','_thumb'],
+      ['fusion_01','Acrylic on canvas, 35 x 18 in.','_800']
     ]},
+    /* Selected earlier work. Deliberately undated ~ a portfolio is an
+       argument, not a timeline, and a visible ladder invites the reader to
+       rank the rungs instead of looking at the pictures. */
+    archive: { label: 'Earlier work', shots: [
+      ['archive/yahu','Yahu','_thumb'],
+      ['archive/lachsa','Lachsa Thesis','_thumb'],
+      ['archive/decade','Decade','_thumb'],
+      ['archive/firesinheaven','Fires in Heaven','_thumb'],
+      ['archive/oneoneone','One One One','_thumb'],
+      ['archive/pothead','Pot Head','_thumb']
+    ]}
   };
-  /* One face per project. Add a project here and the wheel re-cuts itself
-     into that many sectors ~ nothing else needs changing. */
-  var ORDER = ['abigarrado','hypnagogia','fusion'];
+  /* One face per body of work. Add another and the wheel re-cuts itself. */
+  var ORDER = ['abigarrado','hypnagogia','fusion','archive'];
 
   var section = document.getElementById('descent');
   var wheel   = document.querySelector('.wheel');
@@ -672,8 +700,8 @@
   if (!section || !wheel || !base || !wedgesEl || !gallery) return;
 
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function src(set, name, thumb) {
-    return 'media/' + set.dir + name + (thumb ? set.thumb : '') + '.jpg';
+  function src(set, shot, thumb) {
+    return 'media/' + shot[0] + (thumb ? (shot[2] || '_thumb') : '') + '.jpg';
   }
 
   /* One sector per project, so adding a fourth just works. Start at the
@@ -806,7 +834,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       var im = document.createElement('img');
-      im.src = src(cur, sh[0], true); im.alt = sh[1];
+      im.src = src(cur, sh, true); im.alt = sh[1];
       im.loading = 'lazy'; im.decoding = 'async';
       var cap = document.createElement('span');
       cap.className = 'g-cap'; cap.textContent = sh[1];
@@ -824,7 +852,7 @@
 
   function showOne(i) {
     at = (i + cur.shots.length) % cur.shots.length;
-    gImg.src = src(cur, cur.shots[at][0], false);
+    gImg.src = src(cur, cur.shots[at], false);
     gImg.alt = cur.shots[at][1];
     gCap.textContent = cur.shots[at][1];
     gCount.textContent = (at+1) + ' / ' + cur.shots.length;
