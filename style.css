@@ -31,7 +31,12 @@
      have it installed, so it renders for real there; everywhere else the
      stack falls through to the closest thing that machine has. */
   --font-text: "Helvetica Neue", Helvetica, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-data: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* Three registers and nothing between: Gothic War says the name, Helvetica
+     says the facts, Monsal Gothic (Adobe Fonts) speaks under the pictures.
+     --font-data used to be a monospace; the small labels keep their tracking
+     and case, they just stop looking like a terminal. */
+  --font-data: var(--font-text);
+  --font-caption: "monsal-gothic", "Helvetica Neue", Helvetica, sans-serif;
 
   --column: 42rem;
 
@@ -320,14 +325,6 @@ header p {
   scroll-margin-top: 10vh;   /* jumped-to tracks land with air above them */
 }
 
-.project .track {
-  font-family: var(--font-data);
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
-  color: var(--accent);
-  margin: 0 0 0.75rem;
-}
-
 /* Hard hierarchy: the title is enormous, everything around it is small
    and tracked. Middle sizes are what make a page read as timid. */
 .project h2 {
@@ -383,6 +380,41 @@ header p {
    read as one work seen twice ~ which is what they are. The pair breaks a
    little past the reading column so neither shot ends up stamp-sized.
    ABIGARRADO stays the exception: 12 feet of wall earns full bleed. */
+/* A world is wider than a column. Same arithmetic as .pair below. */
+@media (min-width: 62rem) {
+  figure.wide {
+    --pw: min(60rem, calc(100vw - 8rem));
+    width: var(--pw);
+    margin-left: calc((100% - var(--pw)) / 2);
+    margin-right: calc((100% - var(--pw)) / 2);
+  }
+  figure.wide figcaption { padding-inline: calc((var(--pw) - var(--column)) / 2 + 1.5rem); }
+}
+figure.wide video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+
+/* Gothic War has no underscore. A drawn one, the weight of its strokes. */
+.lowbar {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.075em;
+  margin: 0 0.06em;
+  background: currentColor;
+  vertical-align: baseline;
+  transform: translateY(-0.02em);
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.project .credits {
+  font-family: var(--font-data);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  margin-top: 1.4rem;
+}
+
 @media (min-width: 62rem) {
   figure.pair {
     display: grid;
@@ -426,8 +458,9 @@ figure img + img { margin-top: 0.75rem; }
 img, video { max-width: 100%; height: auto; display: block; }
 figcaption {
   color: var(--dim);
-  font-family: var(--font-data);
-  font-size: 0.78rem;
+  font-family: var(--font-caption);
+  font-weight: 500;          /* Medium once the Typekit project carries it; Regular until then */
+  font-size: 0.86rem;
   letter-spacing: 0.01em;
   margin-top: 0.7rem;
 }
@@ -472,7 +505,125 @@ figcaption {
 /* Empty on purpose. The ink has to swap from light to dark
    somewhere; this is the stretch of nothing where it happens. */
 
-#wake { height: 112vh; }   /* below ~90vh the ink flip starts catching text */
+/* ============================================================
+   THE WAKE ~ the listening room. 112vh: below ~90vh the ink flip
+   starts catching text elsewhere. Nothing in here is set in ink.
+   ============================================================ */
+#wake {
+  height: 112vh;
+  display: grid;
+  place-content: center;
+  gap: 2.2rem;
+  padding-inline: 1.5rem;
+}
+.crate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem clamp(2.5rem, 8vw, 7rem);
+}
+.record {
+  --p: 0;
+  position: relative;
+  width: min(30vw, 19rem);
+}
+@media (max-width: 40rem) { .record { width: min(56vw, 14rem); } }
+
+/* The disc. Grooves as a repeating radial gradient, a soft conic sheen
+   over them, a hairline progress ring just outside the rim. */
+.disc {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  color: inherit;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #0d0d0d 0 1.6px, #1b1b1b 1.6px 3.1px);
+  box-shadow: 0 0 0 1px #000, 0 30px 50px -22px rgba(0,0,0,0.55);
+  animation: spin 1.8s linear infinite;      /* 33⅓ rpm */
+  animation-play-state: paused;
+  transition: transform 400ms cubic-bezier(.2,.7,.2,1);
+}
+.disc::before {                                 /* the light across the vinyl */
+  content: '';
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 210deg, rgba(255,255,255,0.10), transparent 22%, rgba(255,255,255,0.06) 48%, transparent 70%, rgba(255,255,255,0.08) 100%);
+  pointer-events: none;
+}
+.record.is-playing .disc { animation-play-state: running; }
+.record:hover .disc,
+.disc:focus-visible { transform: translateY(-4px); }
+.disc:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+
+/* The label: a colour field with the sigil printed on it. The svg is
+   loaded as an image so its currentColor strokes resolve to black. */
+.label {
+  position: absolute; inset: 31%;
+  border-radius: 50%;
+  background: var(--label, #888);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+.label::after {
+  content: '';
+  position: absolute; inset: 9%;
+  background: url("media/sigil.svg") center / contain no-repeat;
+  opacity: 0.82;
+}
+.hole {
+  position: absolute; inset: 48.4%;
+  border-radius: 50%;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.6);
+}
+/* Progress: a ring drawn in ink, masked to a 2px band outside the rim. */
+.record::after {
+  content: '';
+  position: absolute;
+  left: -7px; right: -7px; top: -7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--ink) calc(var(--p) * 1turn), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+  opacity: 0.9;
+  pointer-events: none;
+}
+/* The tag: a black chip, so the title survives the ink flip. */
+.tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 1.1rem 0 0;
+  padding: 0.55rem 0.95rem 0.5rem;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #f4f4f4;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.tag b { font-weight: 500; }
+.tag .time { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.06em; color: #a8a8a8; }
+.crate-note {
+  margin: 0;
+  justify-self: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #a8a8a8;
+  font-family: var(--font-data);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
 
 
 /* ---------- back cover -------------------------------------- */
@@ -506,6 +657,34 @@ footer {
 .colophon-note { padding-top: 1.5rem; border-top: 1px solid var(--hairline); }
 .colophon-contact { margin-top: 0.5rem; }
 
+/* Elsewhere ~ Instagram and YouTube as destinations. */
+.elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 3.5rem;
+  margin-top: 3rem;
+}
+.elsewhere a {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.elsewhere svg {
+  grid-row: 1 / span 2;
+  width: 3.4rem;
+  height: 3.4rem;
+  transition: transform 300ms cubic-bezier(.2,.7,.2,1);
+}
+.elsewhere span  { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; align-self: end; }
+.elsewhere small { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--dim); align-self: start; margin-top: 0.3rem; }
+.elsewhere a:hover svg,
+.elsewhere a:focus-visible svg { transform: scale(1.08); }
+.elsewhere a:hover span { color: var(--accent); }
+
 /* The book ends. A small centred mark, generous air around it, and then
    a long emptiness ~ so the gallery that follows cannot be mistaken for
    one more section of the same document. */
@@ -523,6 +702,7 @@ footer {
   #intro video { display: none; }
   #intro { background: #000 url("media/wves_poster.jpg") center / cover no-repeat; }
   #intro-name, #intro-hint { animation-delay: 0s; animation-duration: 0.01s; }
+  #intro-name { transform: none !important; filter: none !important; }   /* no dolly */
   body { transition: none; }
 
   html { scroll-behavior: auto; }
@@ -570,6 +750,8 @@ footer {
 #intro-name {
   position: relative;
   z-index: 1;
+  transform-origin: 50% 50%;   /* the dolly scales from the centre, straight at the viewer */
+  will-change: transform, filter;
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 11vw, 9.5rem);
   line-height: 0.95;
@@ -691,7 +873,7 @@ footer {
 .wheel-base svg, .wedge-art svg {
   width: 100%; height: 100%; display: block; overflow: visible;
 }
-.wheel-base path { transition: stroke-dashoffset 1300ms cubic-bezier(.35,.8,.35,1); }
+.wheel-base path { transition: stroke-dashoffset 2100ms cubic-bezier(.35,.8,.35,1); }
 
 .wheel-wedges { position: absolute; inset: 0; }
 
@@ -875,7 +1057,7 @@ footer {
 #gal-grid .g-cap {
   display: block;
   padding: 0.7rem 0 0;
-  font-family: var(--font-text);
+  font-family: var(--font-caption);
   font-size: 0.86rem;
   line-height: 1.4;
   color: var(--room-dim);
@@ -914,7 +1096,7 @@ footer {
   display: flex; gap: 1.2rem; align-items: baseline; justify-content: center;
   flex-wrap: wrap;
   margin-top: 1.3rem;
-  font-family: var(--font-text);
+  font-family: var(--font-caption);
   font-size: 1rem;
   color: var(--room-ink);
 }

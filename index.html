@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Roberto Rejopachí ~ portfolio</title>
-  <meta name="description" content="Portfolio of Roberto Rejopachí, artist and engineer in Santa Barbara. An installation, a painting, and a 4 × 12 ft mural commissioned by UC Santa Barbara — sequenced as a descent from sleep into waking.">
+  <meta name="description" content="Portfolio of Roberto Rejopachí, artist and engineer in Santa Barbara. An installation, a painting, a VR game, two songs, and a 4 × 12 ft mural commissioned by UC Santa Barbara — sequenced as a descent from sleep into waking.">
   <meta name="author" content="Roberto Rejopachí">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,12 +15,15 @@
        relative path for the full https:// one when it is hosted. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Roberto Rejopachí ~ portfolio">
-  <meta property="og:description" content="Three works sequenced as a descent from sleep into waking.">
+  <meta property="og:description" content="Installation, painting, a VR game, songs and a mural, sequenced as a descent from sleep into waking.">
   <meta property="og:image" content="media/wves_poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- bump ?v= whenever you edit style.css, or the browser will serve you a stale copy -->
-  <link rel="stylesheet" href="style.css?v=45">
+  <link rel="stylesheet" href="style.css?v=50">
+  <!-- Monsal Gothic for captions, served by Adobe Fonts (project djj5kqh) -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/djj5kqh.css">
   <link rel="preload" href="gothic-war.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- if JS is off, don't trap the visitor behind an overlay that can't fade -->
@@ -70,7 +73,8 @@
   <div class="tl-head" aria-hidden="true"></div>
   <a class="tl-tick" href="#hypnagogia" data-for="hypnagogia"><span class="tl-label">Hypnagogia</span><span class="tl-num">01</span></a>
   <a class="tl-tick" href="#fusion"     data-for="fusion"><span class="tl-label">Frantic Fusion</span><span class="tl-num">02</span></a>
-  <a class="tl-tick" href="#abigarrado" data-for="abigarrado"><span class="tl-label">ABIGARRADO</span><span class="tl-num">03</span></a>
+  <a class="tl-tick" href="#gog"        data-for="gog"><span class="tl-label">GOG_WORLD</span><span class="tl-num">03</span></a>
+  <a class="tl-tick" href="#abigarrado" data-for="abigarrado"><span class="tl-label">ABIGARRADO</span><span class="tl-num">04</span></a>
 </nav>
 
 <header class="column">
@@ -84,7 +88,9 @@
        THE RECORD ~ sleep to waking, in order.
          01 hypnagogia  ~ paralysis   ~ near-black
          02 fusion      ~ the dream   ~ electric violet
-         03 abigarrado  ~ waking      ~ daylight
+         03 gog         ~ lucid       ~ deepest indigo, the dream you walk in
+            wake        ~ two songs, and the ink flips
+         04 abigarrado  ~ waking      ~ daylight
 
        data-stage ties each section to a colour stop in style.css.
        The page interpolates between stops as you scroll ~ see the
@@ -92,7 +98,6 @@
        ============================================================ -->
 
   <section class="project column" id="hypnagogia" data-stage="hypnagogia" aria-labelledby="hypnagogia-title">
-    <p class="track">01</p>
     <h2 id="hypnagogia-title">Hypnagogia</h2>
     <p class="meta">Installation &middot; 2026 &middot; group project</p>
     <figure class="pair">
@@ -118,7 +123,6 @@
   </section>
 
   <section class="project column" id="fusion" data-stage="fusion" aria-labelledby="fusion-title">
-    <p class="track">02</p>
     <h2 id="fusion-title">Frantic Fusion</h2>
     <p class="meta">Painting &middot; 2026 &middot; independent</p>
     <figure>
@@ -136,13 +140,52 @@
     </p>
   </section>
 
-  <!-- THE WAKE ~ the side flip. Deliberately empty: the ink has to
-       swap from light to dark somewhere, and it has to happen where
-       there is no text on screen to see it happen. -->
-  <div id="wake" aria-hidden="true"></div>
+  <section class="project column" id="gog" data-stage="gog" aria-labelledby="gog-title">
+    <h2 id="gog-title"><span aria-hidden="true">GOG<i class="lowbar"></i>WORLD</span><span class="visually-hidden">GOG_WORLD</span></h2>
+    <p class="meta">VR game &middot; 2026 &middot; Unity &middot; Meta Quest 3</p>
+    <!-- A world is shown moving. 28 seconds, two cuts: the street, then the
+         frequency coming through. Muted, looping, plays only while in view. -->
+    <figure class="wide">
+      <video class="loop" src="media/gog/gog_loop.mp4" poster="media/gog/gog_poster.jpg"
+             width="1920" height="1080" muted loop playsinline preload="metadata"
+             aria-label="Gameplay: a low-poly town at dusk, then the town converting as the frequency comes through."></video>
+      <figcaption>Urban warfare on two bands. Built in Unity for Meta Quest 3.</figcaption>
+    </figure>
+    <p>
+      A town split between RED and BLU, run on two radio bands. You take contracts,
+      carry the crate, talk your way past the scouts, and switch the frequency on.
+      When it comes through, the street you walked is still there, running underneath
+      a brighter one.
+    </p>
+    <p class="credits">World, design, direction ~ Roberto Rejopachí &nbsp;&middot;&nbsp; Design, combat, playtest ~ Aidan &nbsp;&middot;&nbsp; Engineering ~ Claude</p>
+  </section>
+
+  <!-- THE WAKE ~ the listening room, and the side flip. The ink swaps
+       from light to dark somewhere in here, so nothing in this room is
+       drawn in ink: the records are black, the tags are black chips.
+       Colour-independent, so the flip can land anywhere across them. -->
+  <section id="wake" aria-labelledby="wake-title">
+    <h2 id="wake-title" class="visually-hidden">Two songs</h2>
+    <div class="crate">
+      <div class="record" data-src="media/music/tandem.mp3" data-title="Tandem" data-duration="114" style="--label: oklch(0.66 0.19 305);">
+        <button class="disc" type="button" aria-label="Play Tandem">
+          <span class="label" aria-hidden="true"></span>
+          <span class="hole" aria-hidden="true"></span>
+        </button>
+        <p class="tag"><b>Tandem</b><span class="time">1:54</span></p>
+      </div>
+      <div class="record" data-src="media/music/soodar.mp3" data-title="Soodar" data-duration="183" style="--label: oklch(0.86 0.17 92);">
+        <button class="disc" type="button" aria-label="Play Soodar">
+          <span class="label" aria-hidden="true"></span>
+          <span class="hole" aria-hidden="true"></span>
+        </button>
+        <p class="tag"><b>Soodar</b><span class="time">3:03</span></p>
+      </div>
+    </div>
+    <p class="crate-note">made in Ableton Live</p>
+  </section>
 
   <section class="project column" id="abigarrado" data-stage="abigarrado" aria-labelledby="abigarrado-title">
-    <p class="track">03</p>
     <h2 id="abigarrado-title" lang="es">ABIGARRADO</h2>
     <p class="meta">Mural &middot; 2026 &middot; commissioned &middot; UC Santa Barbara</p>
     <!-- The one work that needs physical scale gets to leave the column.
@@ -180,7 +223,11 @@
     <dt>02 &nbsp; <a href="#fusion">Frantic Fusion</a></dt>
     <dd>Acrylic on canvas, 35 &times; 18 in. Independent. Completed 15 April 2026.</dd>
 
-    <dt>03 &nbsp; <a href="#abigarrado" lang="es">ABIGARRADO</a></dt>
+    <dt>03 &nbsp; <a href="#gog">GOG_WORLD</a></dt>
+    <dd>VR game, Unity for Meta Quest 3. Urban warfare on two bands. World, design and direction;
+        design, combat and playtest with Aidan; engineering by Claude. 2026.</dd>
+
+    <dt>04 &nbsp; <a href="#abigarrado" lang="es">ABIGARRADO</a></dt>
     <dd>Acrylic on panel, 4 &times; 12 ft. Commissioned by Housing, Dining &amp; Auxiliary Enterprises,
         UC Santa Barbara. Installed at San Miguel Stage, beside the Recreation Center.
         Completed 30 May 2026.</dd>
@@ -194,11 +241,25 @@
     Roberto Rejopachí ~ <a href="mailto:RobertoGOrtiz254@gmail.com">RobertoGOrtiz254@gmail.com</a> ~ 2026
   </p>
 
-  <p class="colophon-contact">
-    <a href="https://www.instagram.com/abtw.art/" target="_blank" rel="noopener noreferrer">Instagram</a>
-    &nbsp;~&nbsp;
-    <a href="https://www.youtube.com/@ABTWart" target="_blank" rel="noopener noreferrer">YouTube</a>
-  </p>
+  <!-- Elsewhere. Marks drawn inline so they take the page's ink and need
+       no image files; large enough to be a destination, not a footnote. -->
+  <nav class="elsewhere" aria-label="Elsewhere">
+    <a href="https://www.instagram.com/abtw.art/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="17.4" cy="6.6" r="1.15" fill="currentColor"/>
+      </svg>
+      <span>Instagram</span><small>@abtw.art</small>
+    </a>
+    <a href="https://www.youtube.com/@ABTWart" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M10 8.9v6.2l5.2-3.1z" fill="currentColor"/>
+      </svg>
+      <span>YouTube</span><small>@ABTWart</small>
+    </a>
+  </nav>
 
   <!-- The book closes here. A printer's terminal mark, then nothing ~
        whatever follows has to introduce itself as something else. -->
@@ -219,8 +280,8 @@
      ============================================================ -->
 <section id="descent" aria-labelledby="descent-title">
   <div class="descent-intro column">
-    <h2 id="descent-title">Four faces</h2>
-    <p class="meta">each one a way in</p>
+    <h2 id="descent-title">Studio</h2>
+    <p class="meta">the work, before it was finished</p>
   </div>
 
   <div class="descent-stage">
@@ -309,6 +370,9 @@
     intro:      { anchor: 0.0, ground: [0.00, 0.000, 300], inkHue: [0.010, 300], accent: [0.70, 0.14, 300], topo: 0.52, veil: 0.85 },
     hypnagogia: { anchor: 0.5, ground: [0.17, 0.045, 295], inkHue: [0.020, 295], accent: [0.68, 0.19,  35], topo: 0.34, veil: 0.80 },
     fusion:     { anchor: 0.5, ground: [0.40, 0.185, 306], inkHue: [0.040, 306], accent: [0.80, 0.17,  60], topo: 0.24, veil: 0.55 },
+    /* The lucid dream ~ the deepest point of the record. Ground dips to
+       indigo, the game's own cyan becomes the accent, the veil closes in. */
+    gog:        { anchor: 0.5, ground: [0.23, 0.120, 268], inkHue: [0.030, 268], accent: [0.85, 0.13, 200], topo: 0.22, veil: 0.65 },
     /* The wake dips the ground back down before daylight ~ the blink you
        take on waking ~ and holds it dark until the empty gap, so the whole
        climb, and the ink flip inside it, happens where there is no text. */
@@ -321,10 +385,11 @@
   };
 
   // Order of the record. Each gets a scroll anchor, measured below.
-  var ORDER = ['intro', 'hypnagogia', 'fusion', 'wake', 'abigarrado'];
+  var ORDER = ['intro', 'hypnagogia', 'fusion', 'gog', 'wake', 'abigarrado'];
 
   var root = document.documentElement;
   var intro = document.getElementById('intro');
+  var introName = document.getElementById('intro-name');
   var video = document.getElementById('intro-video');
   var figures = [].slice.call(document.querySelectorAll('.project figure'));
   var anchors = [];
@@ -463,11 +528,20 @@
       }
     }
 
-    // intro fades across the first two thirds of a screen
+    /* THE NAME COMES AT YOU. Scrolling is a dolly: the name grows toward
+       the viewer and passes through the camera, going soft with depth of
+       field as it nears ~ the plate underneath simply fades. Scale is
+       eased so the first few pixels of scroll barely move it (it looks
+       at you first), then it accelerates and is gone. */
     if (intro) {
       var p = clamp01(y / (window.innerHeight * 0.7));
-      intro.style.opacity = String(1 - p);
+      var d = p * p;                                       // slow start, fast finish
+      intro.style.opacity = String(1 - ease(p));
       intro.classList.toggle('is-gone', p >= 1);
+      if (introName) {
+        introName.style.transform = 'translate3d(0,0,0) scale(' + (1 + d * 7).toFixed(3) + ')';
+        introName.style.filter   = 'blur(' + (d * 10).toFixed(2) + 'px)';
+      }
     }
   }
 
@@ -579,8 +653,52 @@
      contrast floor the colour spine exists to guarantee.
      ========================================================== */
   var toReveal = [].slice.call(document.querySelectorAll(
-    '.project .track, .project h2, .project .meta, .project figure, .project > p, footer > *'
+    '.project .track, .project h2, .project .meta, .project figure, .project > p, #wake .record, #wake .crate-note, footer > *'
   ));
+
+  /* ==========================================================
+     THE LISTENING ROOM ~ two records. Click a disc to play it; it
+     spins at 33⅓ and a hairline ring around it fills. One at a time.
+     Audio is fetched only when asked for.
+     ========================================================== */
+  var records = [].slice.call(document.querySelectorAll('#wake .record'));
+  var players = [];
+  function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  records.forEach(function (rec) {
+    var disc = rec.querySelector('.disc'), time = rec.querySelector('.time');
+    var title = rec.getAttribute('data-title'), dur = +rec.getAttribute('data-duration') || 0;
+    var a = document.createElement('audio');
+    a.preload = 'none'; a.src = rec.getAttribute('data-src');
+    players.push(a);
+    disc.addEventListener('click', function () {
+      if (a.paused) {
+        players.forEach(function (o) { if (o !== a) o.pause(); });
+        var pr = a.play(); if (pr && pr.catch) pr.catch(function () {});
+      } else a.pause();
+    });
+    a.addEventListener('play',  function () { rec.classList.add('is-playing');    disc.setAttribute('aria-label', 'Pause ' + title); });
+    a.addEventListener('pause', function () { rec.classList.remove('is-playing'); disc.setAttribute('aria-label', 'Play ' + title); });
+    a.addEventListener('timeupdate', function () {
+      var d = a.duration || dur;
+      rec.style.setProperty('--p', d ? (a.currentTime / d).toFixed(4) : 0);
+      time.textContent = fmt(a.currentTime) + ' / ' + fmt(d);
+    });
+    a.addEventListener('ended', function () { rec.style.setProperty('--p', 0); time.textContent = fmt(a.duration || dur); });
+  });
+
+  /* Looping video plays only while on screen ~ and not at all if the
+     visitor asked for reduced motion; the poster stands in. */
+  var loops = [].slice.call(document.querySelectorAll('video.loop'));
+  if (!reduced && 'IntersectionObserver' in window && loops.length) {
+    var lio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    loops.forEach(function (v) { lio.observe(v); });
+  }
 
   if (reduced || !('IntersectionObserver' in window)) {
     toReveal.forEach(function (el) { el.classList.add('is-in'); });
@@ -682,6 +800,21 @@
       ['bts/fusion_b2','Taken out to the field above Santa Barbara','_thumb'],
       ['fusion_01','Acrylic on canvas, 35 x 18 in.','_800']
     ]},
+    gog: { label: 'GOG_WORLD', shots: [
+      ['gog/g01','The street, RED side','_thumb'],
+      ['gog/g02','A scout, and a contract','_thumb'],
+      ['gog/g03','X-ray: the other band, seen through','_thumb'],
+      ['gog/g04','Carrying the crate','_thumb'],
+      ['gog/g05','Aerial, lit','_thumb'],
+      ['gog/g06','Aerial, on the frequency','_thumb'],
+      ['gog/g07','The town is over','_thumb'],
+      ['gog/g08','Credits','_thumb'],
+      ['gog/g09','Horizon','_thumb'],
+      ['gog/g10','The kiln','_thumb'],
+      ['gog/g11','The kiln, close','_thumb'],
+      ['gog/g12','Detonation','_thumb'],
+      ['gog/g13','Detonation, lit','_thumb']
+    ]},
     /* Selected earlier work. Deliberately undated ~ a portfolio is an
        argument, not a timeline, and a visible ladder invites the reader to
        rank the rungs instead of looking at the pictures. */
@@ -695,7 +828,7 @@
     ]}
   };
   /* One face per body of work. Add another and the wheel re-cuts itself. */
-  var ORDER = ['abigarrado','hypnagogia','fusion','archive'];
+  var ORDER = ['abigarrado','hypnagogia','fusion','gog','archive'];
 
   var section = document.getElementById('descent');
   var wheel   = document.querySelector('.wheel');
@@ -782,7 +915,7 @@
     strokes.forEach(function (st, i) {
       st.el.style.strokeDasharray  = st.len + ' ' + st.len;
       st.el.style.strokeDashoffset = reduced ? 0 : st.len;
-      st.el.style.transitionDelay  = (i * 6) + 'ms';
+      st.el.style.transitionDelay  = (i * 15) + 'ms';
     });
   }
   function drawOn() { strokes.forEach(function (st) { st.el.style.strokeDashoffset = 0; }); }
